@@ -81,7 +81,7 @@ $sql = "CREATE TABLE Users (
   ('The Simpsons', '1999', 'Matt Groening', 'TV-Y', 'comedy', '22', '684', 'simpsons.jpg'),
   ('Gravity Falls', '2012', 'Alex Hirsch', 'TV-Y7', 'Action-Adventure', '23', '40', 'gravity_falls.jpg'),
   ('Steven Universe', '2013', 'Rebecca Sugar', 'TV-PG', 'Action' , '11', '175', 'steven_universe.jpg'),
-  ('Foster\'s Home 'for Imaginary Friends', '2004', 'Craig McCracken', 'TV-Y7', 'comedy', '23', '79', 'fosters.jpg'),
+  ('Foster\'s Home for Imaginary Friends', '2004', 'Craig McCracken', 'TV-Y7', 'comedy', '23', '79', 'fosters.jpg'),
   ('The Fairly OddParents', '2001', 'Butch Hartman', 'TV-Y7', 'comedy', '22', '172', 'fairly_oddparents.jpg'),
   ('Danny Phantom', '2004', 'Butch Hartman', 'TV-Y7', 'Action-Adventure', '23', '53', 'danny_phantom.jpg'),
   ('Avatar: The Last Airbender', '2005', 'Michael Dante DiMartino', 'TV-Y7', 'Action-Adventure', '23', '61', 'avatar.jpg'),
