@@ -90,4 +90,5 @@ Improved mobile responsiveness.
 
 10. Project Status
 
-GISMO is currently in development. Features and functionality may change as the project progresses.
+GISMO is currently in development. Features and functionality may change as the project progresses, you can track the progress here:   [Live Demo](https://gizmo.infinityfree.io/index.php)](https://gizmo.infinityfree.io/index.php)
+
