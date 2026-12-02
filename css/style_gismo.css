@@ -49,7 +49,7 @@
 }
 
 .card {
-  --bs-card-bg: #c050ff;
+  --bs-card-bg: #ca84f3;
  
   
   background-color: var(--bs-card-bg);
@@ -73,6 +73,7 @@
   display: flex;
   flex-direction: column;
 }
+
 .vhs-tape { transition: transform .25s cubic-bezier(.3,1.4,.5,1), filter .25s; }
 .vhs-tape:hover, .vhs-tape:focus-visible {
           transform: translateY(-30px) rotate(-1.5deg);
@@ -85,7 +86,7 @@
   flex-wrap: nowrap;
   height: 560px;
   background-color: #c050ff;
-  padding: 40px 5px 0;
+  padding: 20px 5px 0;
   border: 5px solid #060210;
 }
 
@@ -99,7 +100,7 @@
 }
 
 .vhs-tape{
-  flex: 1 0 80px;
+  flex: 0 0 auto;
   display: flex;
   justify-content: center;
   margin: 0;
@@ -112,7 +113,7 @@
   object-fit: cover;
   object-position: center;
   margin-top: 0;
-  margin-right: 10px;
+  margin-right: 5px;
 }
 
 .gismo_banner{
@@ -207,5 +208,152 @@
 }
 
 #txtHint{
-  display: flex;
+  flex: 1 1 auto;
 }
+
+
+  .btn.btn-custom {
+    --bs-btn-border-radius: 6px;
+    --bs-btn-bg: #9431f6;
+    --bs-btn-border-color: #9431f6;
+    --bs-btn-color: #000000;
+    --bs-btn-hover-bg: color-mix(in srgb, #9431f6 85%, #000);
+    --bs-btn-hover-border-color: color-mix(in srgb, #9431f6 85%, #000);
+    --bs-btn-hover-color: #000000;
+    --bs-btn-active-bg: color-mix(in srgb, #9431f6 75%, #000);
+    --bs-btn-active-border-color: color-mix(in srgb, #9431f6 75%, #000);
+    --bs-btn-active-color: #000000;
+    --bs-btn-disabled-bg: #9431f6;
+    --bs-btn-disabled-border-color: #9431f6;
+    --bs-btn-disabled-color: #000000;
+  }
+.gifs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.gifs img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;      /* same box for every gif, no stretching */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;  /* Firefox fallback */
+}
+
+@media (max-width: 575px) {
+  .gifs img { width: 64px; height: 64px; }
+}
+ .gismo-about {
+    background: #a6d8ff;
+    border-top: 4px solid #000;
+    border-bottom: 4px solid #000;
+    padding: 4rem 1rem 4.5rem;
+    font-family: 'Fredoka', system-ui, sans-serif;
+    color: #1b1033;
+    width: 100%;
+  }
+  .gismo-about h2 {
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-align: center;
+    margin-bottom: .4rem;
+  }
+  .gismo-about .rainbow span {
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+  }
+  .gismo-about .rainbow span:nth-child(1) { color: #ff1a1a; }
+  .gismo-about .rainbow span:nth-child(2) { color: #ff9500; }
+  .gismo-about .rainbow span:nth-child(3) { color: #ffd60a; }
+  .gismo-about .rainbow span:nth-child(4) { color: #35e000; }
+  .gismo-about .rainbow span:nth-child(5) { color: #0a5cff; }
+  .gismo-about .rainbow span:nth-child(6) { color: #b400ff; }
+
+  .gismo-about .tagline {
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .gismo-about .intro {
+    max-width: 100%;
+    margin: 0 auto 3rem;
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 16px;
+    box-shadow: 8px 8px 0 #8a2be2;
+    padding: 1.6rem 1.8rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  .gismo-about .intro p { 
+    margin: 0 0 .9rem; 
+    text-align: center;
+  }
+  .gismo-about .intro p:last-child { margin-bottom: 0; }
+
+  .gismo-about .features{
+    margin-top: 50px;
+  }
+  .gismo-about .feature {
+    height: 100%;
+    background: #bf4fff;
+    border: 3px solid #000;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 #000;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .gismo-about .feature:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 #000;
+  }
+  .gismo-about .feature .top {
+    background: #212529;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .7rem 1rem;
+    border-bottom: 3px solid #000;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .gismo-about .feature .top i {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    border: 2px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    color: #000;
+  }
+  .gismo-about .feature:nth-child(1) .top i,
+  .gismo-about .col-lg-3:nth-child(1) .top i { background: #ff9500; }
+  .gismo-about .col-lg-3:nth-child(2) .top i { background: #ffd60a; }
+  .gismo-about .col-lg-3:nth-child(3) .top i { background: #35e000; }
+  .gismo-about .col-lg-3:nth-child(4) .top i { background: #4aa3ff; }
+  .gismo-about .feature p {
+    margin: 0;
+    padding: 1rem 1.1rem 1.2rem;
+    color: #fff;
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+  .gismo-about .feature .top a {
+  color: #A4D9FF;
+  text-decoration: none;
+}
+.gismo-about .feature .top a:hover {
+  color: #b25cff;
+  text-decoration: underline;
+}
+
+  
