@@ -31,11 +31,13 @@
     <!DOCTYPE html>
     <html>
         <head>
+          
             <meta charset="UTF-8">
             <title><?= htmlspecialchars($cartoon['title']) ?> | Gismo</title>
 
             <link href="css/rating.css" rel="stylesheet">
             <link href="../bootstrap/css/bootstrap.css" rel="stylesheet">
+            <link rel="icon" type="image/x-icon" href="../img/favicon.ico" />
 
              <link href="../css/style_gismo.css" rel="stylesheet">
              <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -84,7 +86,7 @@
                 <!-- RATING -->
                     <div class="card px-2 py-1 text-center flex-shrink-0" style="width:auto;">
                         <h3 class="small fw-semibold">Choose Your Rating</h3>
-                            <div class="d-flex justify-content-center gap-1" style="font-size:1.1rem; line-height:1.2;">
+                            <div id="rating-box" data-id="<?= $id ?>" class="d-flex justify-content-center gap-1" style="font-size:1.1rem; line-height:1.2;">
                                 <span onclick="gfg(1)" class="star">★</span>
                                 <span onclick="gfg(2)" class="star">★</span>
                                 <span onclick="gfg(3)" class="star">★</span>
@@ -178,7 +180,35 @@
         </div>
       </footer>
     <script src="../bootstrap/js/bootstrap.js"></script>
-    <script src="js/rating.js"></script>
+    <script>
+            const cookieName = 'rating_<?= $id ?>';
+
+            function setCookie(name, value, days = 365) {
+            const expires = new Date(Date.now() + days * 864e5).toUTCString();
+            document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/; SameSite=Lax';
+            }
+
+            function getCookie(name) {
+            const match = document.cookie.split('; ').find(c => c.startsWith(name + '='));
+            return match ? decodeURIComponent(match.split('=')[1]) : null;
+            }
+
+            function showRating(n) {
+            document.querySelectorAll('.star').forEach((star, i) => {
+                star.style.color = i < n ? 'pink' : '';
+            });
+            document.getElementById('output').textContent = 'Rating is: ' + n + '/5';
+            }
+
+            function gfg(n) {
+            showRating(n);
+            setCookie(cookieName, n);
+            }
+
+            const saved = parseInt(getCookie(cookieName), 10);
+            if (saved >= 1 && saved <= 5) showRating(saved);
+    </script>
+    
 </body>
 </html>
 <?php
