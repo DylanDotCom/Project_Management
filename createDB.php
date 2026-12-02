@@ -7,7 +7,7 @@
 
 <body>
     <?php
-    $servername = "ProjectManagement";
+    $servername = "sofiiaproject";
     $username = "root";
     $password = "";
 
@@ -38,7 +38,7 @@ if ($conn->query($sql) === TRUE) {
 
 $conn->close();
 
-$conn = new mysqli("ProjectManagement", "root", "", "CartoonsInfo");
+$conn = new mysqli("sofiiaproject", "root", "", "CartoonsInfo");
 
 
 //creating the cartoons table
@@ -77,31 +77,35 @@ $sql = "CREATE TABLE Users (
 
   //inserting data 
   $sql = "INSERT INTO CartoonSearch (title, year, creator, rating, genre, runtime, episodes, image_path) VALUES
-  ('Spongebob Squarepants', '1999', 'Stephen Hillenburg', 'TV-PG', 'comedy', '23', '272', 'spongebob.jpg'),
-  ('The Simpsons', '1999', 'Matt Groening', 'TV-Y', 'comedy', '22', '684', 'simpsons.jpg'),
-  ('Gravity Falls', '2012', 'Alex Hirsch', 'TV-Y7', 'Action-Adventure', '23', '40', 'gravity_falls.jpg'),
-  ('Steven Universe', '2013', 'Rebecca Sugar', 'TV-PG', 'Action' , '11', '175', 'steven_universe.jpg'),
-  ('Foster\'s Home for Imaginary Friends', '2004', 'Craig McCracken', 'TV-Y7', 'comedy', '23', '79', 'fosters.jpg'),
-  ('The Fairly OddParents', '2001', 'Butch Hartman', 'TV-Y7', 'comedy', '22', '172', 'fairly_oddparents.jpg'),
-  ('Danny Phantom', '2004', 'Butch Hartman', 'TV-Y7', 'Action-Adventure', '23', '53', 'danny_phantom.jpg'),
-  ('Avatar: The Last Airbender', '2005', 'Michael Dante DiMartino', 'TV-Y7', 'Action-Adventure', '23', '61', 'avatar.jpg'),
-  ('Ben 10', '2005', 'Man of Action', 'TV-Y7', 'Action-Adventure', '22', '49', 'ben_10.jpg'),
-  ('Kim Possible', '2002', 'Bob Schooley', 'TV-G', 'Action-Adventure', '22', '87', 'kim_possible.jpg'),
-  ('Teen Titans', '2003', 'Glen Murakami', 'TV-Y7', 'Action', '22', '65', 'teen_titans.jpg'),
-  ('The Grim Adventures of Billy & Mandy', '2001', 'Maxwell Atoms', 'TV-Y7', 'comedy', '22', '78', 'grim_adventures.jpg'),
-  ('Ed, Edd n Eddy', '1999', 'Danny Antonucci', 'TV-Y7', 'comedy', '11', '131', 'ed_edd_eddy.jpg'),
-  ('Codename: Kids Next Door', '2002', 'Mr. Warburton', 'TV-Y7', 'Action-Adventure', '22', '78', 'codename_kids.jpg'),
-  ('The Adventures of Jimmy Neutron', '2002', 'John A. Davis', 'TV-Y7', 'comedy', '22', '61', 'jimmy_neutron.jpg'),
-  ('Futurama', '1999', 'Matt Groening', 'TV-14', 'comedy', '22', '140', 'futurama.jpg'),
-  ('Courage the Cowardly Dog', '1999', 'John R. Dilworth', 'TV-Y7', 'Horror-Comedy', '22', '52', 'courage.jpg'),
-  ('Camp Lazlo', '2005', 'Joe Murray', 'TV-Y7', 'comedy', '22', '61', 'camp_lazlo.jpg'),
-  ('The Proud Family', '2001', 'Bruce W. Smith', 'TV-Y7', 'comedy', '22', '52', 'proud_family.jpg'),
-  ('Phineas and Ferb', '2007', 'Dan Povenmire', 'TV-G', 'comedy', '22', '222', 'phineas_ferb.jpg'),
-  ('Chowder', '2007', 'C.H. Greenblatt', 'TV-Y7', 'comedy', '11', '49', 'chowder.jpg'),
-  ('The Boondocks', '2005', 'Aaron McGruder', 'TV-MA', 'comedy', '22', '55', 'boondocks.jpg'),
-  ('Invader Zim', '2001', 'Jhonen Vasquez', 'TV-Y7', 'comedy', '22', '27', 'invader_zim.jpg'),
-  ('Totally Spies!', '2001', 'Vincent Chalvon-Demersay', 'TV-Y7', 'Action-Adventure', '22', '156', 'totally_spies.jpg')
-  ;
+  ('Spongebob Squarepants', '1999', 'Stephen Hillenburg', 'TV-PG', 'comedy', '23', '272', 'db_images/spongebob squarepants.jpg'),
+  ('The Simpsons', '1989', 'Matt Groening', 'TV-PG', 'comedy', '22', '684', 'db_images/the simpsons.jpg'),
+  ('Gravity Falls', '2012', 'Alex Hirsch', 'TV-Y7', 'Action-Adventure', '23', '40', 'db_images/gravity falls.jpg'),
+  ('Steven Universe', '2013', 'Rebecca Sugar', 'TV-PG', 'Action' , '11', '175', 'db_images/steven universe.jpg'),
+  ('Foster''s Home for Imaginary Friends', '2004', 'Craig McCracken', 'TV-Y7', 'comedy', '23', '79', 'db_images/fosters home for imaginary friends.jpg'),
+  ('The Fairly OddParents', '2001', 'Butch Hartman', 'TV-Y7', 'comedy', '22', '172', 'db_images/the fairly oddparents.jpg'),
+  ('Danny Phantom', '2004', 'Butch Hartman', 'TV-Y7', 'Action-Adventure', '23', '53', 'db_images/danny phantom.jpg'),
+  ('Avatar: The Last Airbender', '2005', 'Michael Dante DiMartino', 'TV-Y7', 'Action-Adventure', '23', '61', 'db_images/avatar_ the last airbender.jpg'),
+  ('Ben 10', '2005', 'Man of Action', 'TV-Y7', 'Action-Adventure', '22', '49', 'db_images/ben 10.jpg'),
+  ('Kim Possible', '2002', 'Bob Schooley', 'TV-G', 'Action-Adventure', '22', '87', 'db_images/kim possible.jpg'),
+  ('Teen Titans', '2003', 'Glen Murakami', 'TV-Y7', 'Action', '22', '65', 'db_images/teen titans.jpg'),
+  ('The Grim Adventures of Billy & Mandy', '2001', 'Maxwell Atoms', 'TV-Y7', 'comedy', '22', '78', 'db_images/the grim adventures of billy & mandy.jpg'),
+  ('Ed, Edd n Eddy', '1999', 'Danny Antonucci', 'TV-Y7', 'comedy', '11', '131', 'db_images/ed, edd n eddy.jpg'),
+  ('Codename: Kids Next Door', '2002', 'Mr. Warburton', 'TV-Y7', 'Action-Adventure', '22', '78', 'db_images/codename_ kids next door.jpg'),
+  ('The Adventures of Jimmy Neutron', '2002', 'John A. Davis', 'TV-Y7', 'comedy', '22', '61', 'db_images/the adventures of jimmy neutron.jpg'),
+  ('Futurama', '1999', 'Matt Groening', 'TV-14', 'comedy', '22', '140', 'db_images/futurama.jpg'),
+  ('Courage the Cowardly Dog', '1999', 'John R. Dilworth', 'TV-Y7', 'Horror-Comedy', '22', '52', 'db_images/courage the cowardly dog.jpg'),
+  ('Camp Lazlo', '2005', 'Joe Murray', 'TV-Y7', 'comedy', '22', '61', 'db_images/camp lazlo.jpg'),
+  ('The Proud Family', '2001', 'Bruce W. Smith', 'TV-Y7', 'comedy', '22', '52', 'db_images/the proud family.jpg'),
+  ('Phineas and Ferb', '2007', 'Dan Povenmire', 'TV-G', 'comedy', '22', '222', 'db_images/phineas and ferb.jpg'),
+  ('Chowder', '2007', 'C.H. Greenblatt', 'TV-Y7', 'comedy', '11', '49', 'db_images/chowder.jpg'),
+  ('The Boondocks', '2005', 'Aaron McGruder', 'TV-MA', 'comedy', '22', '55', 'db_images/the boondocks.jpg'),
+  ('Invader Zim', '2001', 'Jhonen Vasquez', 'TV-Y7', 'comedy', '22', '27', 'db_images/invader zim.jpg'),
+  ('Totally Spies!', '2001', 'Vincent Chalvon-Demersay', 'TV-Y7', 'Action-Adventure', '22', '156', 'db_images/totally_spies.jpg'),
+  ('Adventure Time', '2010', 'Pendleton Ward', 'TV-PG', 'adventure', '11', '283', 'db_images/adventure time.jpg'),
+  ('Looney Tunes', '1930', 'Leon Schlesinger', 'TV-PG', 'comedy', '7', '1000', 'db_images/looney tunes.jpg'),
+  ('The Powerpuff Girls', '1998', 'Craig McCracken', 'TV-Y7', 'action', '22', '78', 'db_images/the powerpuff girls.jpg'),
+  ('Scooby-Doo, Where Are You!', '1969', 'Joe Ruby and Ken Spears', 'TV-Y7', 'mystery', '22', '41', 'db_images/scooby doo.jpg')
+    ;
   ";
 
 
