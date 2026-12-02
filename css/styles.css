@@ -30,3 +30,38 @@
  overflow-y: scroll;
  white-space: nowrap;
 }
+.vhs-shelf-wrap {
+    background: linear-gradient(#2b0f5c, #1a0836);
+    width: 100%;
+  }
+  .vhs-shelf-wrap .vhs-shelf {
+    display: flex ;
+    flex-direction: row;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 6px;
+    height: 200px;
+    padding: 38px 20px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 10px solid #060210;
+  }
+  .vhs-shelf-wrap .vhs-tape {
+    flex: 0 0 100px !important;
+    width: 100px !important;
+    display: block;
+    transition: transform 0.25s cubic-bezier(.3, 1.4, .5, 1), filter 0.25s;
+  }
+  .vhs-shelf-wrap .vhs-tape img {
+    display: block;
+    width: 100px !important;
+    max-width: 100px !important;
+    height: auto !important;
+  }
+  .vhs-shelf-wrap .vhs-tape:hover,
+  .vhs-shelf-wrap .vhs-tape:focus-visible {
+    transform: translateY(-30px) rotate(-1.5deg);
+    filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.6));
+    outline: none;
+  }
