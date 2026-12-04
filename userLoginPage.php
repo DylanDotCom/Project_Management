@@ -24,6 +24,16 @@
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link href="https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap" rel="stylesheet">
       <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+      <?php
+                    $theme = $_COOKIE['theme'] ?? 'light';
+                    if(!isset($_COOKIE["selected_avatar"])) {
+                        setcookie("selected_avatar", "avatar.jpg", time() + (86400 * 30), "/");
+                    }
+        ?>
+      <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+      <link href="css/styles.css" rel="stylesheet">
+      <link id="theme-css" rel="stylesheet" href="themes/styles_<?php echo htmlspecialchars($theme); ?>.css">
+   
    </head>
 	
    <body>
@@ -64,6 +74,72 @@
         <button class ="button3" onclick="showLoginModal()">Login</button>
    
         <div id="display_user"></div>
+
+		<div id="colour_settings_modal" class="box3a div-border div-no-border">
+            <span class="close cursor" onclick="closeColourSettings()">&times;</span>
+            <?php
+             $theme=isset($_COOKIE['theme']) ? $_COOKIE["theme"] :"dark";
+             include 'theme_form.php'?>
+        </div>
+
+        <span id="colourThemeSelect">
+            <img 
+              id="themeCatImg"
+              onclick="showColourSettings()"
+              src="db_images/<?php echo htmlspecialchars($theme); ?>.jpg"
+              title="Change Colour Settings"
+              alt="Colour Changing"
+              width="180px">
+        </span>
+
+        <div id="savedCartoons">
+            <?php
+             if(isset($_SESSION['user_id'])) {
+                $user_id = (int) $_SESSION['user_id'];  
+
+                $stmt = $conn->prepare(
+                "SELECT CartoonSearch.id, 
+                        CartoonSearch.title,
+                        CartoonSearch.image_path
+                FROM CartoonSaved JOIN CartoonSearch On CartoonSaved.cartoon_id = CartoonSearch.id
+                Where CartoonSaved.user_id = ?"
+                );
+
+                $stmt->bind_param("i", $user_id);
+                $stmt->execute();
+
+                $result = $stmt->get_result();
+
+                while($saved = $result->fetch_assoc()) {
+                    ?>
+                    <div class="card">
+                        <img src="<?= htmlspecialchars($saved['image_path'])?>"
+                        alt="<?= htmlspecialchars($saved['title'])?>"
+                        width = "90">
+                        
+                    <p><?= htmlspecialchars($saved['title'])?></p>
+                    </div>
+                    <?php
+              }
+             $stmt->close();
+             } else {
+                echo "<p>Login to view saved cartoons</p>";
+             }
+            ?>
+        </div>
+        
+        <div id="login_modal" class="box3 div-border div-no-border form-container"></div>
+        <div id="basket_modal" class="box3 div-border div-no-border form-container"></div>
+        <div id="image_modal" class="box3 div-border div-no-border"></div>
+        
+
+        <span onclick="showModalImages()">
+            <span id="avatarimage"><img src="db_images/<?php echo $_COOKIE["selected_avatar"]?>" title="Change Avatar" width="120px">
+            <img src="db_images/avatar.jpg" width="85px"></span>
+        </span>
+       
+
+   
 	</main>
 
 	<footer class="py-4 bg-dark">
@@ -87,6 +163,8 @@
         </div>
       </footer>
 	
-    
+   <script src = "js/script.js" defer></script>
     <script src = "js/loginScript.js" defer></script>
+    <script src = "js/saveScript.js" defer></script>
+
 </body>
