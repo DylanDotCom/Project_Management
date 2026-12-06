@@ -179,6 +179,28 @@ if ($conn->query($sql) === TRUE) {
     echo "Error creating Comments table: " . $conn->error . "<br>";
 }
 
+$sql = "CREATE TABLE CartoonSaved (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id INT NOT NULL,
+    cartoon_id INT NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES Users(user_id)
+      ON DELETE CASCADE,
+         
+    FOREIGN KEY (cartoon_id) REFERENCES CartoonSearch(id)
+      ON DELETE CASCADE,
+
+      UNIQUE (user_id, cartoon_id)
+) ENGINE=InnoDB;";
+
+
+if($conn->query(query: $sql) === TRUE) {
+    echo "Table created successfully";
+} else {
+    echo "Error creating database: " . $conn->error;
+}
+
 
 $conn->close();
     ?>
