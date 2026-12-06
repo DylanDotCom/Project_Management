@@ -23,6 +23,37 @@
     border: #0d2bae 10px solid; 
 }
 
+#image_modal {
+    display: none;
+    position: fixed;
+    background: white;
+    padding: 10px; 
+    width: 750px;
+    min-height: 20vh;
+    top: 100px;
+    left: calc(10% - 140px);
+    z-index: 1;
+    text-align: center;
+    font-size: 20px;
+    border: #D6A0EB 10px solid;
+}
+
+#colour_settings_modal {
+    display: none;
+    position: fixed;
+    background: white;
+    padding: 10px; 
+    width: 750px;
+    min-height: 10vh;
+    max-height: 15vh;
+    top: 100px;
+    left: calc(10% - 140px);
+    z-index: 1;
+    text-align: center;
+    font-size: 20px;
+    border: #D6A0EB 10px solid;
+}
+
 #txtHintOuter {
  border: blue 5px solid;
  height: 310px;
