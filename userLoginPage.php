@@ -71,7 +71,15 @@
         <div id="login_modal" class ="box3 div-border div-no-border form-container"></div>
 	  
         <img src="bootstrap/images/sc1.png" width="275px">
+         <?php if (isset($_SESSION['user_id'])): ?>
+        <button class ="button3" onclick="showLogoutModal()">Logout</button>
+
+        <?php else: ?>
         <button class ="button3" onclick="showLoginModal()">Login</button>
+
+        <?php endif; ?>
+        <div id="display_user"></div>
+
    
         <div id="display_user"></div>
 
