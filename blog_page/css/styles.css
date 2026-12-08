@@ -686,7 +686,7 @@ progress {
   max-width: 100%;
   padding-right: calc(var(--bs-gutter-x) * 0.5);
   padding-left: calc(var(--bs-gutter-x) * 0.5);
-  margin-top: 6em;
+  margin-top: 1em;
 }
 
 .col {
@@ -10834,18 +10834,63 @@ textarea.form-control-lg {
 }
 
 .scooby{
-  height: 24em;
+  height: 478px;
 }
 
-.fan_art{
-  width: 350px;
-  height: 200px;
-  margin-bottom: 15px;
+/* ---------- Newest Fan Arts ---------- */
+.fanart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
 }
-.monster{
-  height: 400px;
+.fanart {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    border: 3px solid #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 4px 4px 0 #000;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.fanart:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+    color: #000;
+}
+.fanart img {
+    width: 100%;
+    aspect-ratio: 1 / 1;        /* every thumbnail is the same square */
+    object-fit: cover;
+    display: block;
+    border-bottom: 3px solid #000;
+}
+.fanart-title {
+    font-size: 16px;
+    line-height: 1.15;
+    padding: 6px 8px 0;
+}
+.fanart-artist {
+    font-size: 13px;
+    line-height: 1.2;
+    padding: 2px 8px 8px;
+    opacity: .7;
 }
 
-.scoobyg{
-  height: 300px;
+/* tablet: sidebar drops below the posts and is full width, so show 4 in a row */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .fanart-grid { 
+      grid-template-columns: repeat(4, 1fr); 
+    }
+
+}
+
+/* dark mode */
+body.dark .fanart {
+    background: #2a2f4f;
+    color: #f1f1f1;
+    border-color: #fff;
+    box-shadow: 4px 4px 0 #fff;
 }
