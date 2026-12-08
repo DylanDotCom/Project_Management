@@ -24,6 +24,20 @@ let showLoginModal = () => {
      modal.innerHTML =  modal_header + modal_content;
 }
 
+let showLogoutModal = () => {
+    let modal = document.getElementById("login_modal");
+    modal.style.display= "block";
+    document.getElementById("backdrop").style.display = "block";
+
+    const modal_header = '<img src="bootstrap/images/sc2.png" alt="avatar" width="70px">' + 
+    '<button class="close cursor" onclick="closeModal()">&times;</button> <br> <div class="modal_content">';
+
+    const modal_content= '<form id="logout" onsubmit="return logoutUser()">' +
+   '<div id="button"> <input type="submit" value="Login"><br></div></form>' 
+    
+     modal.innerHTML =  modal_header + modal_content;
+}
+
 let showCreateUserModal = () => {
     const modal = document.getElementById("login_modal");
     modal.style.display= "block";
@@ -80,7 +94,38 @@ function loginUser() {
 
 return false;
 }
+function logoutUser() {
 
+    fetch("logout.php", {
+        //CHanging php
+        method: "POST",
+        body: formData,
+    })
+
+    .then((response) => {
+        if(response.ok) {
+            return response.json();
+        }
+        throw new Error("Network response was not ok.");
+    })
+    .then((data) => {
+        console.log(data);
+        if(data.success) {
+            document.getElementById("user_name").innerHTML = "Not Logged In";
+            closeModal();
+
+        } else {
+            document.getElementById("login_response").innerHTML = data.message;
+        }
+    })
+    .catch((error) => {
+        console.error("Error: ", error);
+        document.getElementById("login_response").innerHTML = "Something went wrong. Please try again.";
+    });
+
+
+return false;
+}
 function createUser() {
 
     const formData = new FormData(document.getElementById("create"));

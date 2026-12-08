@@ -61,8 +61,68 @@ function showHint(text) {
             });
     }, 250);
 }
-    .catch(error => {
-        console.error("iube", error);
-        hintElement.innerHTML = "Error loading hint.";})
-    }
+     //Image selecting for avatar
+let showModalImages = () => {
+   let modal = document.getElementById("image_modal");
+   modal.style.display = "block"; 
+   document.getElementById("backdrop").style.display = "block";
+
+   modal_header = 
+   '<img src="db_images/avatar.jpg" alt="tst avatar" width="100px"><br>CHOOSE AVATAR' + 
+   '<span class="close cursor" onclick="closeImageModal()">&times;</span><br><div class="modal-content">';
+
+   modal_content = '<div class="image_grid" id="imageGrid"></div>';
+   modal.innerHTML = modal_header + modal_content;
+   const imageGrid = document.getElementById("imageGrid");
+
+   
+//Fetch images from a php script
+fetch("getImages.php")
+  .then(response => response.json())
+  .then(data => {
+    console.log("SCRIPT.JS HAS LOADED");
+    data.forEach((image, index) => {
+        const imageDiv = document.createElement("div");
+        const img = document.createElement("img");
+        img.src = "db_images/" + image;
+
+        img.onclick = function() {
+            console.log("SCRIPT.JS HAS LOADED");
+            fetch("set_avatar_cookie.php?avatar=" + encodeURIComponent(image))
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("avatarimage").innerHTML = data;
+            })
+            .catch(error => console.error("Error: ", error));
+        };
+    imageDiv.appendChild(img);
+    imageGrid.appendChild(imageDiv);    
+
+    });
+  })
+  .catch(error => console.error("Error fetching image data:", error));
+
+}
+
+let closeImageModal = () => {
+   let modal = document.getElementById("image_modal");
+   modal.style.display = "none"; 
+   document.getElementById("backdrop").style.display = "none";
+
+}
+
+
+
+
+  //Changing colour theme with cookie
+  let showColourSettings = () => {
+    document.getElementById("colour_settings_modal").style.display = "block";
+    document.getElementById("backdrop").style.display = "block";
+
+  }
+
+  let closeColourSettings = () => {
+    document.getElementById("colour_settings_modal").style.display = "none";
+    document.getElementById("backdrop").style.display = "none";
+  }
 

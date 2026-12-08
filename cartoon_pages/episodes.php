@@ -159,6 +159,11 @@
         <?php renderComments($conn, 'cartoon', $id); ?>
     </div>
 
+    <form id="save_form" >
+    <input type="checkbox" name="cartoon_id" value= '<?=(int)$id ?>' onchange="addToSave(this)">Save Show
+    </form>
+    <div id="saveResponse"></div>
+
     <footer class="py-4 bg-dark">
         <div class="container footer-row">
 
