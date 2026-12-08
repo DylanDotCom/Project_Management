@@ -1,16 +1,18 @@
 <?php
+header ('Content-Type: application/json');
 
 include 'db_connect.php';
-    $sql = "SELECT image_path  FROM CartoonSearch";
-    $result = $conn->query($sql);
 
-$cartoonImages = [];
-while ($row = $result->fetch_assoc()) {
-    $cartoonImages[] = $row['image_path'];
+$dir    = __DIR__ . '/img/avatars/';
+$allowed = ['jpg', 'jpeg', 'gif', 'webp', 'svg', 'png'];
+$avatars = [];
+
+foreach(scandir($dir) ?: [] as $file){
+    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    if(is_file($dir . $file) && in_array($ext, $allowed)){
+        $avatars[] = $file;
+    }
 }
-
-            $conn->close();
-
-echo json_encode($cartoonImages);
+echo json_encode($avatars);
 
 ?>

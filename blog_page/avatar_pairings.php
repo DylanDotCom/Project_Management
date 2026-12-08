@@ -3,26 +3,29 @@
     include '../db_connect.php';
     require '../cartoon_pages/comments_include.php';
 
-   
+    $allowed = ['light', 'dark'];
+    $theme = $_COOKIE['theme'] ?? 'light';
+    if(!in_array($theme, $allowed, true)) $theme = 'light';
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
     <head>
+       
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
         <title>Avatar Pairings</title>
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="icon" type="image/x-icon" href="../img/favicon.ico" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/styles.css" rel="stylesheet" />
          <link href="../css/style_gismo.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
            
     </head>
-    <body>
+    <body class="<?= $theme === 'dark' ? 'dark' : ''?>">
         <!-- Responsive navbar-->
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
@@ -32,14 +35,35 @@
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item"><a class="nav-link" href="../index.php">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="../SearchPage.php">Search</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#!">Capsule</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../userLoginPage.php">Capsule</a></li>
                         <li class="nav-item"><a class="nav-link active" aria-current="page" href="blog.php">Blog</a></li>
                     </ul>
+                     <button id="themeToggle" type="button" onclick="darkMode()">
+                      <?= $theme === 'dark' ? '𖤓˚࿔' : '࣪☾.' ?>
+                </button>
+                  <script>
+                    function darkMode() {
+                      const isDark = document.body.classList.toggle("dark");
+                      const theme = isDark ? 'dark' : 'light';
+
+                      document.getElementById('themeToggle').textContent = isDark ? '𖤓˚࿔' : '࣪☾.';
+
+                      fetch('../theme/set_theme.php', {
+                        method: 'POST',
+                        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                        body: 'theme=' + encodeURIComponent(theme)
+                      });
+                      // let element = document.body;
+                      // element.classList.toggle("dark");
+                    }
+                    
+                  </script>
                 </div>
             </div>
         </nav><br>
        
         <div class="container"><a href="blog.php">&larr; Back to All Articles</a></div>
+         <button onclick="topFunction()" id="backToTop" title="Go to top">↑</button>
         
         <!-- Page content-->
         <div class="container">
@@ -115,26 +139,30 @@
                
                 <div class="col-lg-4">
                     <!-- Side widget-->
-                    <div class="card mb-4">
+                   <div class="card mb-4" id="art">
                         <div class="card-header">Newest Fan Arts</div>
                         <div class="card-body">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <ul class="list-unstyled mb-0">
-                                        <li><a href="#">"The Creation of Lemongrab" by PurpleKecleon</a></li>
-                                            <img class="fan_art" src="images/adventure_time.jpg" alt="Adventure Time" /></li>
-                                        
-                                        <br><li><a href="https://www.instagram.com/p/CwIOHVSLLv1/?img_index=1">Monster High by artovbros</a></li>
-                                            <img class="fan_art monster" src="images/monster_high.jpg" alt="Monster High" />
-                                         <br><li><a href="https://www.instagram.com/p/DEaRGDNIll3/?img_index=1">Scooby Gang by karolushek</a></li>
-                                            <img class="fan_art scoobyg" src="images/scooby.jpg" alt="Scooby Gang" />
-
-                                         <br><li><a href="https://x.com/sevenreii/status/1829973936630566946?a=HHt0opfIVMFdWPdHEDE&s=20">Birthday Gravity Falls by sevenreii</a></li>
-                                            <img class="fan_art" src="images/gravity_falls.jpg" alt="Mable and Dippin" />
-                                    
-                                    </ul>
-                                </div>
-                               
+                            <div class="fanart-grid">
+                                <a class="fanart" href="#">
+                                    <img src="images/adventure_time.jpg" alt="The Creation of Lemongrab">
+                                    <span class="fanart-title">The Creation of Lemongrab</span>
+                                    <span class="fanart-artist">by PurpleKecleon</span>
+                                </a>
+                                <a class="fanart" href="https://www.instagram.com/p/CwIOHVSLLv1/?img_index=1" target="_blank" rel="noopener">
+                                    <img src="images/monster_high.jpg" alt="Monster High">
+                                    <span class="fanart-title">Monster High</span>
+                                    <span class="fanart-artist">by artovbros</span>
+                                </a>
+                                <a class="fanart" href="https://www.instagram.com/p/DEaRGDNIll3/?img_index=1" target="_blank" rel="noopener">
+                                    <img src="images/scooby.jpg" alt="Scooby Gang">
+                                    <span class="fanart-title">Scooby Gang</span>
+                                    <span class="fanart-artist">by karolushek</span>
+                                </a>
+                                <a class="fanart" href="https://x.com/sevenreii/status/1829973936630566946" target="_blank" rel="noopener">
+                                    <img src="images/gravity_falls.jpg" alt="Mabel and Dipper">
+                                    <span class="fanart-title">Birthday Gravity Falls</span>
+                                    <span class="fanart-artist">by sevenreii</span>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -161,7 +189,7 @@
             <a class="btn btn-outline-light btn-floating m-1" href="#!" role="button" aria-label="Instagram">
               <i class="fab fa-instagram"></i>
             </a>
-            <a class="btn btn-outline-light btn-floating m-1" href="#!" role="button" aria-label="GitHub">
+            <a class="btn btn-outline-light btn-floating m-1" href="https://rb.gy/k8o434" role="button" aria-label="GitHub">
               <i class="fab fa-github"></i>
             </a>
           </div>
@@ -178,5 +206,6 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
         <script src="js/scripts.js"></script>
+        
     </body>
 </html>

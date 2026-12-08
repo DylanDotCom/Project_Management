@@ -26,6 +26,22 @@
     $stmt->bind_param("i", $id);
     $stmt->execute();
     $episodes = $stmt->get_result();
+
+
+    $allowed = ['light', 'dark'];
+    $theme = $_COOKIE['theme'] ?? 'light';
+    if(!in_array($theme, $allowed, true)) $theme = 'light';
+    
+    $isSaved = false;
+    if(isset($_SESSION['user_id'])){
+        $user_id = (int) $_SESSION['user_id'];
+        $stmt = $conn->prepare("SELECT 1 FROM CartoonSaved WHERE user_id = ? AND cartoon_id = ?");
+        $stmt->bind_param("ii", $user_id, $id);
+        $stmt->execute();
+        $isSaved = $stmt->get_result()->num_rows > 0;
+        $stmt->close();
+    }
+    
     ?>
 
     <!DOCTYPE html>
@@ -33,17 +49,19 @@
         <head>
           
             <meta charset="UTF-8">
+             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title><?= htmlspecialchars($cartoon['title']) ?> | Gismo</title>
 
+            
             <link href="css/rating.css" rel="stylesheet">
             <link href="../bootstrap/css/bootstrap.css" rel="stylesheet">
             <link rel="icon" type="image/x-icon" href="../img/favicon.ico" />
-
              <link href="../css/style_gismo.css" rel="stylesheet">
+           
              <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
            
         </head>
-        <body>
+        <body class="<?= $theme === 'dark' ? 'dark' : ''?>">
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div class="container">
                     <a class="navbar-brand" href="../index.php"><img src="../img/gismo_logo.png" alt="Logo"class="img-fluid logo"/></a>
@@ -56,7 +74,27 @@
                         </ul>
                         
                     </div>
-                    <a href="login.php" class="profile-btn" aria-label="Profile"></a>
+                    <a href="../userLoginPage.php" class="profile-btn" aria-label="Profile"></a>
+                     <button id="themeToggle" type="button" onclick="darkMode()">
+                      <?= $theme === 'dark' ? '𖤓˚࿔' : '࣪☾.' ?>
+                </button>
+                  <script>
+                    function darkMode() {
+                      const isDark = document.body.classList.toggle("dark");
+                      const theme = isDark ? 'dark' : 'light';
+
+                      document.getElementById('themeToggle').textContent = isDark ? '𖤓˚࿔' : '࣪☾.';
+
+                      fetch('../theme/set_theme.php', {
+                        method: 'POST',
+                        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                        body: 'theme=' + encodeURIComponent(theme)
+                      });
+                      // let element = document.body;
+                      // element.classList.toggle("dark");
+                    }
+                    
+                  </script>
                 </div>
                 
             </nav>
@@ -70,11 +108,11 @@
                                 <?php if (!empty($cartoon['image_path'])): ?>
                                     <img src="../<?= htmlspecialchars($cartoon['image_path']) ?>"
                                         alt="<?= htmlspecialchars($cartoon['title']) ?>"
-                                        style="width:90px; height:90px; object-fit:contain;">
+                                        class="cartoon-cover">
                                 <?php endif; ?>
                                 <div>
                                     <h1 class="mb-1"><?= htmlspecialchars($cartoon['title']) ?></h1>
-                                    <p class="text-muted mb-0">
+                                    <p class="text-muted mb-0"  id="muted">
                                         <?= (int)$cartoon['year'] ?> &middot;
                                         <?= htmlspecialchars($cartoon['creator']) ?> &middot;
                                         <?= htmlspecialchars($cartoon['genre']) ?> &middot;
@@ -83,18 +121,36 @@
                                 </div>
                                 
                 </div>
+               <div class="cartoon-actions">
                 <!-- RATING -->
-                    <div class="card px-2 py-1 text-center flex-shrink-0" style="width:auto;">
-                        <h3 class="small fw-semibold">Choose Your Rating</h3>
-                            <div id="rating-box" data-id="<?= $id ?>" class="d-flex justify-content-center gap-1" style="font-size:1.1rem; line-height:1.2;">
+                    <div class="card rating-card text-center flex-shrink-0">
+                        <h3 class="small fw-semibold mb-1">Choose Your Rating</h3>
+                            <div id="rating-box" data-id="<?= $id ?>" class="d-flex justify-content-center gap-1">
                                 <span onclick="gfg(1)" class="star">★</span>
                                 <span onclick="gfg(2)" class="star">★</span>
                                 <span onclick="gfg(3)" class="star">★</span>
                                 <span onclick="gfg(4)" class="star">★</span>
                                 <span onclick="gfg(5)" class="star">★</span>
-                                <h4 id="output" class="small text-muted">Rating is: 0/5</h4>
                             </div>
-                            </div>
+                            <p id="output" class="small text-muted mb-0">Rating is: 0/5</p>
+                    </div>
+<!-- saving to the account -->
+<div class="save-block">
+                    <form id="save_form" >
+                        <label class="chk-heart-like">
+                            <input type="checkbox" name="cartoon_id" value="<?= (int) $id ?>"
+                                    onchange="addToSave(this)" <?= $isSaved ? 'checked' : '' ?>>
+                            <span class="chk-heart-like-icon">
+                                <span class="chk-heart-like-ring"></span>
+                                <span class="chk-heart-like-dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.8-4.7-9.3-9.6C1.7 7.4 3.7 4.2 7 4.2c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 3.3 0 5.3 3.2 4.3 6.5-1.5 4.9-9.3 9.6-9.3 9.6z"/></svg>
+                            </span>
+                            <span class="chk-heart-like-text">Save to Capsule</span>
+                        </label>
+                    </form>
+                    <div id="saveResponse"></div>
+                    </div>
+</div> <!-- closing tag for cartoon actions -->
 
             </div>
 
@@ -125,7 +181,7 @@
             ?>
 
             <?php if (count($episodeList) === 0): ?>
-                <p class="text-muted">No episodes have been added for this cartoon yet.</p>
+                <p class="text-muted" id="muted">No episodes have been added for this cartoon yet.</p>
 
             <?php elseif (count($episodeList) <= $perSlide): ?>
                 <div class="row row-cols-1 row-cols-md-3 g-4">
@@ -158,11 +214,6 @@
         <hr class="my-5">
         <?php renderComments($conn, 'cartoon', $id); ?>
     </div>
-
-    <form id="save_form" >
-    <input type="checkbox" name="cartoon_id" value= '<?=(int)$id ?>' onchange="addToSave(this)">Save Show
-    </form>
-    <div id="saveResponse"></div>
 
     <footer class="py-4 bg-dark">
         <div class="container footer-row">
@@ -217,8 +268,9 @@
 </body>
 </html>
 <?php
-$stmt->close();
+
 $conn->close();
 ?>
+        <script src="../js/saveScript.js"></script>
         </body>
     </html>
