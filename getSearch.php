@@ -8,7 +8,7 @@ if ($search === '') {
     $conn->close();
     exit;
 }
-//tst again
+
 $stmt = $conn->prepare(
     "SELECT id, title, year, creator, genre, runtime, episodes, image_path
      FROM CartoonSearch
@@ -30,12 +30,13 @@ if ($result->num_rows > 0) {
        
         echo "<div class='col'>";
       
-        echo "<div class='card h-200'>";
-        echo "<a href='cartoon_pages/episodes.php?id=$id' class='text-decoration-none text-reset'>";
-        echo "<img src='" .htmlspecialchars($img) . "' class='card-ing-top' alt='" .htmlspecialchars($row['title']) . "' style='height:450px; object-fit:contain;'></a>";
+        echo "<div class='card h-100'>";
+        // echo "<a href='cartoon_pages/episodes.php?id=$id' class='text-decoration-none text-reset'>";
+        echo "<img src='" .htmlspecialchars($img) . "' class='card-img-top' alt='" .htmlspecialchars($row['title']) . "' style='height:550px; '>";
         echo "<div class='card-body'>";
-        echo "<div class='d-flex justify-content-between align--items-start'>";
-        echo "<h5 class='card-title'>" . htmlspecialchars($row['title']) . "</h5>";
+        echo "<div class='d-flex justify-content-between align-items-start'>";
+        echo "<a href='cartoon_pages/episodes.php?id=$id' class='text-decoration-none text-reset stretched-link'>";
+        echo "<h5 class='card-title'>" . htmlspecialchars($row['title']) . "</h5></a>";
         echo "<span class='fw-bold'>" . htmlspecialchars($row['episodes']) . " </span>";
         echo "</div>";
         echo "<p class='card-text'>" . htmlspecialchars($row['year']) . "</p>";
