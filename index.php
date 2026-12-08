@@ -1,6 +1,9 @@
 <?php
 include 'db_connect.php';
 
+$allowed = ['light', 'dark'];
+$theme = $_COOKIE['theme'] ?? 'light';
+if(!in_array($theme, $allowed, true)) $theme = 'light';
 
 ?>
 <!DOCTYPE html>
@@ -8,11 +11,15 @@ include 'db_connect.php';
    <head>
     
     <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
     <script src="bootstrap/js/bootstrap.js"></script>
 
     <!-- our own styles -->
+    
     <link href="css/style_gismo.css" rel="stylesheet">
+   
+
     <title>Gismo</title>
 
      <!-- Favicon-->
@@ -30,7 +37,7 @@ include 'db_connect.php';
       
     </head>
 	
-   <body>
+   <body class="<?= $theme === 'dark' ? 'dark' : ''?>">
    
         <header>
          <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -46,6 +53,27 @@ include 'db_connect.php';
                      
                 </div>
                 <a href="userLoginPage.php" class="profile-btn" aria-label="Profile"></a>
+                <button id="themeToggle" type="button" onclick="darkMode()">
+                      <?= $theme === 'dark' ? '𖤓˚࿔' : 'ִֶָ࣪☾.' ?>
+                </button>
+                  <script>
+                    function darkMode() {
+                      const isDark = document.body.classList.toggle("dark");
+                      const theme = isDark ? 'dark' : 'light';
+
+                      document.getElementById('themeToggle').textContent = isDark ? '𖤓˚࿔' : 'ִֶָ࣪☾.';
+
+                      fetch('theme/set_theme.php', {
+                        method: 'POST',
+                        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                        body: 'theme=' + encodeURIComponent(theme)
+                      });
+                      // let element = document.body;
+                      // element.classList.toggle("dark");
+                    }
+                    
+                  </script>
+                </div>
             </div>
              
         </nav>
