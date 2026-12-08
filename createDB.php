@@ -65,6 +65,7 @@ $sql = "CREATE TABLE Users (
   user_id   INT AUTO_INCREMENT PRIMARY KEY,
   username  VARCHAR(120) NOT NULL UNIQUE,
   email     VARCHAR(190) NOT NULL UNIQUE,
+  avatar VARCHAR(255) NULL,
   password  VARCHAR(255) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
   )ENGINE=InnoDB;";
@@ -178,7 +179,6 @@ if ($conn->query($sql) === TRUE) {
 } else {
     echo "Error creating Comments table: " . $conn->error . "<br>";
 }
-
 $sql = "CREATE TABLE CartoonSaved (
     id INT AUTO_INCREMENT PRIMARY KEY,
 
@@ -200,6 +200,7 @@ if($conn->query(query: $sql) === TRUE) {
 } else {
     echo "Error creating database: " . $conn->error;
 }
+
 
 
 $conn->close();
